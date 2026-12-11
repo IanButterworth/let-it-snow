@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Let it snow</title>
+<meta name="description" content="A train journey through a moonlit winter valley, rendered by Julia in your browser.">
+<meta name="theme-color" content="#05070f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='28' r='21' fill='%23389826'/><circle cx='25' cy='71' r='21' fill='%23cb3c33'/><circle cx='75' cy='71' r='21' fill='%239558b2'/></svg>">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #05070f; color: #dfe6f5; font: 15px/1.4 system-ui, sans-serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.5s; }
+  .ready canvas { opacity: 1; }
+  #message { position: fixed; inset: 0; display: grid; place-items: center; padding: 2em; text-align: center; transition: opacity .6s; pointer-events: none; }
+  .ready #message { opacity: 0; }
+  #hint { position: fixed; left: 50%; bottom: calc(1.6em + env(safe-area-inset-bottom)); transform: translateX(-50%); padding: .45em 1em; border-radius: 99px;
+          background: #05070fb0; white-space: nowrap; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .8s; pointer-events: none; }
+  #hint.show { opacity: 1; }
+  #touch { position: fixed; right: calc(1em + env(safe-area-inset-right)); bottom: calc(1.2em + env(safe-area-inset-bottom)); display: none; gap: .6em; flex-direction: column; }
+  #source { position: fixed; left: calc(1.2em + env(safe-area-inset-left)); bottom: calc(1em + env(safe-area-inset-bottom)); color: inherit; font-size: 13px; text-decoration: none; opacity: .35; transition: opacity .3s; }
+  #source:hover, #source:focus-visible { opacity: 1; }
+  button { width: 48px; height: 48px; border: 1px solid #ffffff40; border-radius: 50%; background: #05070f80; color: inherit; font-size: 18px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  @media (pointer: coarse) { .ready #touch { display: flex; } #hint { bottom: auto; top: calc(1.2em + env(safe-area-inset-top)); } }
+</style>
+</head>
+<body>
+<canvas id="view" role="img" aria-label="A train journey through a snowy valley at night"></canvas>
+<div id="message" role="status">Building the valley…</div>
+<div id="hint" role="status"></div>
+<div id="touch"><button id="faster" aria-label="Faster">▲</button><button id="slower" aria-label="Slower">▼</button></div>
+<a id="source" href="https://github.com/IanButterworth/let-it-snow" target="_blank" rel="noopener">GitHub</a>
+<script type="module" src="main.js"></script>
+</body>
+</html>
